@@ -190,7 +190,11 @@ def _resolve_credential_type(
         type_id = type_id or credential.get("credential_type_id")
 
     if type_id:
-        response = controller.get_endpoint(f"credential-types/{type_id}/")
+        try:
+            response = controller.get_endpoint(f"credential-types/{type_id}/")
+        except EDAError:
+            # Keep the fail-closed masking and let the update proceed.
+            return {}
         if response.status == 200 and isinstance(response.json, dict):
             return response.json
 

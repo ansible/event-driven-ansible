@@ -243,6 +243,18 @@ class TestResolveCredentialType:
 
         assert result == {}
 
+    def test_returns_empty_when_detail_lookup_errors(self) -> None:
+        module = MagicMock()
+        module.params = {}
+        controller = MagicMock()
+        controller.get_endpoint.side_effect = EDAError("boom")
+
+        result = credential._resolve_credential_type(
+            module, controller, {"credential_type": {"id": 7}}
+        )
+
+        assert result == {}
+
     def test_fails_when_lookup_errors(self) -> None:
         module = MagicMock()
         module.params = {"credential_type_name": "missing"}
