@@ -1,14 +1,11 @@
-# -*- coding: utf-8 -*-
 
 # Copyright: Contributors to the Ansible project
 # Simplified BSD License (see licenses/simplified_bsd.txt or https://opensource.org/licenses/BSD-2-Clause)
 
-from __future__ import absolute_import, annotations, division, print_function
-
-__metaclass__ = type
+from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
-from typing import Any, Optional
+from typing import Any
 
 from ansible.module_utils.basic import AnsibleModule
 
@@ -40,7 +37,7 @@ def leaf_values(value: Any) -> Iterable[str]:
 
 
 def secret_field_ids(
-    schema: Optional[Mapping[str, Any]], section: str = "fields"
+    schema: Mapping[str, Any] | None, section: str = "fields"
 ) -> set[str]:
     """Return the ids of the fields a credential type marks as secret."""
     if not schema:
@@ -56,7 +53,7 @@ def secret_field_ids(
 def protect_dict_values(
     module: AnsibleModule,
     param_name: str,
-    sensitive_fields: Optional[Iterable[str]] = None,
+    sensitive_fields: Iterable[str] | None = None,
 ) -> set[str]:
     """Register the values of a dict parameter as ``no_log``.
 
