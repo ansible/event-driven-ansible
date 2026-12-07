@@ -1,13 +1,10 @@
 #!/usr/bin/python
-# coding: utf-8 -*-
 
 # Copyright: Contributors to the Ansible project
 # GNU General Public License v3.0+
 # (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
 
-from __future__ import absolute_import, division, print_function
 
-__metaclass__ = type
 
 
 DOCUMENTATION = r"""
@@ -151,7 +148,7 @@ test_result:
 """
 
 
-from typing import Any, Optional
+from typing import Any
 
 from ansible.module_utils.basic import AnsibleModule
 
@@ -170,7 +167,7 @@ from ..module_utils.redaction import (
 def _resolve_credential_type(
     module: AnsibleModule,
     controller: Controller,
-    credential: Optional[dict[str, Any]],
+    credential: dict[str, Any] | None,
 ) -> dict[str, Any]:
     """Return the credential type that describes the credential inputs."""
     name = module.params.get("credential_type_name")
@@ -204,7 +201,7 @@ def _resolve_credential_type(
 def create_params(
     module: AnsibleModule,
     controller: Controller,
-    credential_type: Optional[dict[str, Any]] = None,
+    credential_type: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     credential_params: dict[str, Any] = {}
 

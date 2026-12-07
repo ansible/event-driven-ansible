@@ -1,14 +1,12 @@
-# -*- coding: utf-8 -*-
 
 # Copyright: Contributors to the Ansible project
 # Simplified BSD License (see licenses/simplified_bsd.txt or https://opensource.org/licenses/BSD-2-Clause)
 
-from __future__ import absolute_import, division, print_function
 
-__metaclass__ = type
 
 import json
-from typing import Any, Callable, Iterator, Optional
+from collections.abc import Callable, Iterator
+from typing import Any
 
 import pytest
 from ansible.module_utils import basic
@@ -31,7 +29,7 @@ def build_module() -> Iterator[ModuleBuilder]:
     def _build(
         argument_spec: dict[str, Any],
         params: dict[str, Any],
-        module_class: Optional[Callable[..., Any]] = None,
+        module_class: Callable[..., Any] | None = None,
     ) -> Any:
         basic._ANSIBLE_ARGS = to_bytes(json.dumps({"ANSIBLE_MODULE_ARGS": params}))
         # ansible-core >= 2.19 requires a serialization profile; older
