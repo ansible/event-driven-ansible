@@ -36,7 +36,7 @@ jobs:
         # Pinned: v1 still locks cffi 2.0.0, which has no cp315 wheel and fails
         # to build in the action image (Python 3.15, no C compiler).
         # Revert to @v1 once a release includes cffi 2.1.1.
-        uses: ansible/actions/matrix@646c67eb5b34eeaa83432ae45691943de3eef09e
+        uses: ansible/actions/matrix@403323061cefbffdfcd8777a8e59ee6baf9eaf36
         with:
           min_python: "3.9"
           max_python: "3.12"
